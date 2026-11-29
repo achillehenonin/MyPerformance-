@@ -1,5 +1,5 @@
 Object.assign(IC,{nut:'<path d="M12 8c-3-3-8-1-8 4 0 5 3 8 5 8 1.5 0 2-.7 3-.7s1.5.7 3 .7c2 0 5-3 5-8 0-5-5-7-8-4zM12 8c0-2 1-3.5 3-4.5"/>',book:'<path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h11"/>'});
-document.querySelectorAll('[data-ic]').forEach(e=>{if(!e.innerHTML.trim())e.innerHTML=ic(e.dataset.ic,e.classList.contains('tile-icon')?28:18)});
+document.querySelectorAll('[data-ic="nut"],[data-ic="book"]').forEach(e=>{e.innerHTML=ic(e.dataset.ic,e.classList.contains('tile-icon')?28:18)});
 const E=id=>document.getElementById(id),DN=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],MEALS=['Petit-déjeuner','Déjeuner','Collation','Dîner'];
 let nutri=readStore('athleteNutrition',[]),nutDate=localDate(new Date()),nutOpen=false;
 let jrn=readObjectStore('athleteJournal',{}),jrnDate=localDate(new Date());
