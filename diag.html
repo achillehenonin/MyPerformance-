@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diagnostic</title></head>
+<body style="font:13px/1.5 monospace;background:#fff;color:#000;margin:0;padding:14px">
+<h3 style="margin:0 0 8px">Diagnostic MyPerformance</h3>
+<pre id="o" style="white-space:pre-wrap;margin:0"></pre>
+<script>
+var o=document.getElementById('o');function log(t){o.textContent+=t+'\n'}
+var base=location.href.replace(/diag\.html.*$/,'');
+window.addEventListener('message',function(e){if(e.data&&e.data.err)log('ERREUR DANS L’APP : '+e.data.err)});
+(async function(){
+ var idx='';
+ var files=['index.html','app.js','app2.js','app3.js','sw.js','manifest.json'];
+ for(var i=0;i<files.length;i++){var f=files[i];
+  try{var r=await fetch(base+f+'?t='+Date.now(),{cache:'no-store'});var t=await r.text();
+   log(f+' : HTTP '+r.status+', '+t.split('\n').length+' lignes, '+t.length+' caractères');
+   if(f==='index.html')idx=t;
+   if(/\.js$/.test(f)&&f!=='sw.js'){try{new Function(t);log('   syntaxe OK')}catch(e){log('   ERREUR DE SYNTAXE : '+e.message)}}
+   if(f==='app.js'){var L=t.trim().split('\n');log('   dernière ligne : '+L[L.length-1].slice(0,50))}
+  }catch(e){log(f+' : ERREUR '+e.message)}}
+ var fr=document.createElement('iframe');fr.style.cssText='width:1px;height:1px;border:0;position:absolute;left:-9999px';
+ fr.srcdoc=idx.replace('<head>','<head><base href="'+base+'"><script>window.onerror=function(m,s,l){parent.postMessage({err:m+" ("+String(s||"").split("/").pop()+":"+l+")"},"*")}<\/script>');
+ fr.onload=function(){setTimeout(function(){var w=fr.contentWindow;
+  log('showPage : '+(typeof w.showPage));log('icônes affichées : '+w.document.querySelectorAll('.ic').length);
+  var n=w.document.getElementById('homeNext');log('prochaine séance (texte) : '+(n?n.innerHTML.length:'absent')+' caractères');
+  log('FIN DU DIAGNOSTIC')},3500)};
+ document.body.appendChild(fr);
+})();
+</script></body></html>
