@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#0B1F3A">
+<meta name="theme-color" content="#050B16">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -30,6 +30,8 @@
   <button class="home-tile" onclick="showPage('goalsPage')"><span class="tile-icon" data-ic="target"></span><strong>Mes objectifs</strong><span>Mes ambitions à court et long terme</span></button>
   <button class="home-tile" onclick="showPage('statsPage')"><span class="tile-icon" data-ic="trend"></span><strong>Statistiques</strong><span>Mon activité mois par mois</span></button>
   <button class="home-tile" onclick="showPage('physicalPage')"><span class="tile-icon" data-ic="scale"></span><strong>Suivi physique</strong><span>Mesures et évolution</span></button>
+  <button class="home-tile" onclick="showPage('nutritionPage')"><span class="tile-icon" data-ic="nut"></span><strong>Nutrition</strong><span>Mes repas et mes quantités</span></button>
+  <button class="home-tile" onclick="showPage('journalHub')"><span class="tile-icon" data-ic="book"></span><strong>Journaling</strong><span>Journal et habitudes</span></button>
  </div>
  <h2>Prochaine compétition</h2><div id="homeCompetition"></div>
  <button class="primary full" onclick="openForm()">+ Ajouter une séance</button>
@@ -150,6 +152,7 @@
 </main>
 
 <script src="app.js"></script>
+<script src="app4.js"></script>
 <script>
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})}
 </script>
