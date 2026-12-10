@@ -75,3 +75,12 @@ button{transition:transform .12s ease,background-color .2s ease,opacity .2s ease
 .home-tile:nth-child(even){animation-delay:.06s}.home-tile:nth-child(n+3){animation-delay:.1s}.home-tile:nth-child(n+5){animation-delay:.16s}.home-tile:nth-child(n+7){animation-delay:.22s}
 @keyframes kidIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes fadeOnly{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.page-in,.page-sub,.page-in>*,.page-sub>*{animation-name:fadeOnly}}
+.session-actions{flex-wrap:wrap}
+.hab-scroll{overflow-x:auto;margin:10px -4px;padding:0 4px}.hab{border-collapse:collapse;font-size:12px}.hab th,.hab td{border:1px solid #14264A;min-width:26px;height:30px;text-align:center;padding:0}.hab th{color:#8E9DB5;font-weight:600}.hab th.td{color:var(--ac)}
+.hab .hn{position:sticky;left:0;z-index:1;min-width:116px;max-width:116px;background:#050B16;text-align:left;padding:0 6px;color:#fff;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hn button{background:none;border:0;color:#8E9DB5;float:right;padding:0 2px;font-size:16px;min-height:0}
+.hc{cursor:pointer;font-size:15px}.hc.y{color:#4ade80}.hc.n{color:#f87171}
+.fs{position:fixed!important;inset:0;z-index:60;background:#050B16;display:flex;flex-direction:column;justify-content:center;border-radius:0;margin:0;padding:24px;overflow:auto}.fs .interval-clock{font-size:26vw}.fs .timer{font-size:19vw}.fs .interval-phase{font-size:22px}
+.tpl-bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tpl-bar button{flex:1;min-width:150px;font-size:13px}#noteTabs{flex-wrap:wrap;gap:6px}
+.task{padding:10px 12px}.task.star{border-color:var(--ac);background:#14110A}.task-row{display:flex;align-items:center;gap:8px;padding:4px 0}.task-row.sub{margin-left:30px}.tt{flex:1;word-break:break-word}.task-row.done .tt{text-decoration:line-through;color:#8E9DB5}
+.chk{width:24px;height:24px;min-height:0;padding:0;border-radius:7px;background:transparent;border:2px solid #3A5887;color:#050B16;font-size:15px;flex:none}.task-row.done .chk{background:var(--ac);border-color:var(--ac)}
+.ico{background:none;border:0;color:#AEBBD0;font-size:20px;padding:0 6px;min-height:0}.ico.on{color:var(--ac)}
