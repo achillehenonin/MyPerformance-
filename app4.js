@@ -23,12 +23,20 @@ function renderJournal(){weekBar(jrnDate,'jrnDays','jrnWeekLabel','jrnSel',k=>jr
 function jrnSel(k){jrnDate=k;renderJournal()}
 function jrnWeek(n){jrnDate=shift(jrnDate,n);renderJournal()}
 function jrnSave(){jrn[jrnDate]=E('jrnText').value;if(!jrn[jrnDate])delete jrn[jrnDate];put('athleteJournal',jrn);E('jrnSaved').textContent='Enregistré.'}
-function renderHabits(){weekLabel(habDate,'habWeekLabel');let s=mon(habDate),today=localDate(new Date());
-E('habList').innerHTML=habits.length?habits.map(h=>{let n=0,c=DN.map((nm,i)=>{let d=new Date(s);d.setDate(d.getDate()+i);let k=localDate(d),on=(habLog[k]||[]).includes(h.id);if(on)n++;return `<button class="day ${on?'selected':''}" style="${k===today?'outline:1px solid var(--ac)':''}" onclick="habTog(${h.id},'${k}')"><span>${nm}</span><strong>${d.getDate()}</strong></button>`}).join('');
-return `<div class="card"><div class="session-top"><b>${escapeHTML(h.name)}</b><span class="tag">${n}/7</span></div><div class="week" style="margin:12px 0 8px">${c}</div><button class="danger" onclick="habDel(${h.id})">Supprimer</button></div>`}).join(''):'<div class="card empty">Aucun objectif pour l’instant.<br>Ajoute ton premier objectif ci-dessous.</div>'}
-function habWeek(n){habDate=shift(habDate,n);renderHabits()}
-function habTog(id,k){let a=habLog[k]||[];habLog[k]=a.includes(id)?a.filter(x=>x!==id):a.concat(id);put('athleteHabitLog',habLog);renderHabits()}
+let habMiss=readObjectStore('athleteHabitMiss',{});
+function renderHabits(){let d0=parseDate(habDate),y=d0.getFullYear(),m=d0.getMonth(),N=new Date(y,m+1,0).getDate(),now=new Date(),today=localDate(now),key=d=>localDate(new Date(y,m,d));
+E('habMonthLabel').textContent=d0.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+let head='<tr><th class="hn"></th>'+Array.from({length:N},(_,i)=>`<th class="${key(i+1)===today?'td':''}">${i+1}</th>`).join('')+'</tr>';
+let rows=habits.map(h=>'<tr><td class="hn"><button onclick="habDel('+h.id+')" aria-label="Supprimer">×</button><span>'+escapeHTML(h.name)+'</span></td>'+Array.from({length:N},(_,i)=>{let k=key(i+1),on=(habLog[k]||[]).includes(h.id),no=(habMiss[k]||[]).includes(h.id);return `<td class="hc ${on?'y':no?'n':''}" onclick="habCell(${h.id},'${k}')">${on?'✓':no?'✗':''}</td>`}).join('')+'</tr>').join('');
+E('habTable').innerHTML=habits.length?head+rows:'';E('habEmpty').classList.toggle('hidden',habits.length>0);
+let max=Math.max(habits.length,1),cur=y===now.getFullYear()&&m===now.getMonth(),last=cur?now.getDate():(new Date(y,m,1)>now?0:N),pts=[];
+for(let i=1;i<=last;i++)pts.push((habLog[key(i)]||[]).filter(id=>habits.some(h=>h.id===id)).length);
+let X=i=>24+(i-1)*(300/Math.max(N-1,1)),Y=v=>120-v/max*100,tot=pts.reduce((a,b)=>a+b,0);
+E('habChart').innerHTML=habits.length?'<svg viewBox="0 0 340 150" width="100%" role="img" aria-label="Objectifs réalisés par jour">'+[0,.5,1].map(f=>`<line x1="24" x2="324" y1="${Y(max*f)}" y2="${Y(max*f)}" stroke="#1B3158" stroke-dasharray="3 3"/><text x="20" y="${Y(max*f)+3}" text-anchor="end" font-size="9" fill="#8E9DB5">${Math.round(max*f)}</text>`).join('')+(pts.length?`<polyline fill="none" stroke="#FFB000" stroke-width="2" points="${pts.map((v,i)=>X(i+1)+','+Y(v)).join(' ')}"/>`+pts.map((v,i)=>`<circle cx="${X(i+1)}" cy="${Y(v)}" r="3" fill="#FFB000"/>`).join(''):'')+[1,5,10,15,20,25,N].filter((v,i,a)=>a.indexOf(v)===i&&v<=N).map(d=>`<text x="${X(d)}" y="141" text-anchor="middle" font-size="9" fill="#8E9DB5">${d}</text>`).join('')+'</svg><p class="small">'+tot+' objectifs réalisés sur '+last+' jours'+(last?' · moyenne '+(tot/last).toFixed(1)+' par jour':'')+'</p>':'<p class="small">Ajoute des objectifs pour voir le graphique.</p>'}
+function habMonth(n){let d=parseDate(habDate);d.setDate(1);d.setMonth(d.getMonth()+n);habDate=localDate(d);renderHabits()}
+function habCell(id,k){let a=habLog[k]||[],b=habMiss[k]||[];if(a.includes(id)){habLog[k]=a.filter(x=>x!==id);habMiss[k]=b.concat(id)}else if(b.includes(id))habMiss[k]=b.filter(x=>x!==id);else habLog[k]=a.concat(id);put('athleteHabitLog',habLog);put('athleteHabitMiss',habMiss);renderHabits()}
 function habAdd(){let n=E('habName').value.trim();if(!n)return;habits.push({id:Date.now(),name:n});put('athleteHabits',habits);E('habName').value='';renderHabits()}
 function habDel(id){if(!confirm('Supprimer cet objectif ?'))return;habits=habits.filter(h=>h.id!==id);put('athleteHabits',habits);renderHabits()}
-{const sp=showPage;showPage=function(id){sp(id);if(id==='nutritionPage')renderNutrition();if(id==='journalDaily')renderJournal();if(id==='habitsPage')renderHabits();
+{const sp=showPage;showPage=function(id){sp(id);if(id==='nutritionPage')renderNutrition();if(id==='journalDaily')renderJournal();if(id==='habitsPage')renderHabits();if(id==='timerPage'&&E('sndSel'))E('sndSel').value=localStorage.getItem('athleteSound')||'bell';
 if(id==='journalDaily'||id==='habitsPage'){let el=E(id);el.classList.remove('page-in');el.classList.add('page-sub')}}}
+document.write('<script src="app5.js"><\/script>');
