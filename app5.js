@@ -51,3 +51,5 @@ function subTog(id,sid){let t=tasks.find(y=>y.id===id),s=t&&t.subs.find(z=>z.id=
 function subDel(id,sid){let t=tasks.find(y=>y.id===id);if(t){t.subs=t.subs.filter(z=>z.id!==sid);taskSave()}}
 function taskDel(id){if(confirm('Supprimer cette tâche ?')){tasks=tasks.filter(x=>x.id!==id);taskSave()}}
 {const sp2=showPage;showPage=function(id){sp2(id);if(id==='notesPage')renderNotes()}}
+{const hc=E('homeCompetition');hc.style.cursor='pointer';hc.setAttribute('role','button');hc.setAttribute('tabindex','0');hc.onclick=()=>showPage('competitions');hc.onkeydown=e=>{if(e.key==='Enter')showPage('competitions')}}
+document.write('<script src="app6.js"><\/script>');
