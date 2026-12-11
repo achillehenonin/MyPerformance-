@@ -27,3 +27,4 @@ function bkExport(){let o={};for(let i=0;i<localStorage.length;i++){let k=localS
 function bkImport(inp){let f=inp.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let o=JSON.parse(r.result);if(!confirm('Remplacer tes données actuelles par cette sauvegarde ?'))return;Object.keys(o).filter(k=>k.startsWith('athlete')).forEach(k=>localStorage.setItem(k,o[k]));location.reload()}catch(e){alert('Fichier non valide.')}};r.readAsText(f)}
 async function appUpdate(){try{for(const x of await navigator.serviceWorker.getRegistrations())await x.unregister();for(const k of await caches.keys())await caches.delete(k)}catch(e){}location.reload()}
 render();
+document.write('<script src="app7.js"><\/script>');
