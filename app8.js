@@ -26,4 +26,4 @@ function onbInstall(){if(dip){dip.prompt();dip=null}onbClose()}
 E('accountPage').insertAdjacentHTML('beforeend','<div class="card"><h3>Aide</h3><button class="secondary full" onclick="onbShow(0)">Revoir le tutoriel</button></div>');
 if(!localStorage.getItem('athleteOnboarded')&&!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches))setTimeout(()=>onbShow(0),3300);
 render();
-document.write('<script src="app9.js"><\/script>');
+document.write('<script src="app9.js"><\/script><script src="app11.js"><\/script>');
