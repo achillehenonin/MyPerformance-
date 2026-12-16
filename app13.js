@@ -40,3 +40,4 @@ K.classList.remove('ph-prep','ph-work','ph-rest','ph-set','ph-done');if(c)K.clas
 /* chrono : une seule série de boutons (l'autre IA en avait ajouté deux) */
 function dedupeTimer(){['swControlsV43','ivControlsV43'].forEach(id=>{let e=E(id);if(e&&E(id==='swControlsV43'?'swMainBtn':'ivMainBtn')&&!e.dataset.dd){e.classList.add('hidden');e.dataset.dd='1'}});let b=E('swMainBtn');if(b&&typeof interval!=='undefined'){let t=interval?'Pause':(typeof seconds!=='undefined'&&seconds>0?'Reprendre':'Démarrer');if(b.textContent!==t)b.textContent=t}let v=E('ivMainBtn');if(v){let t=intervalRunning?'Pause':'Démarrer';if(v.textContent!==t)v.textContent=t}}
 setInterval(dedupeTimer,400);dedupeTimer();paintIv();
+document.write('<script src="app14.js"><\/script>');
