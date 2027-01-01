@@ -47,3 +47,16 @@ function kAll(){kRender();renderNotes()}
 {const ta=taskAdd;taskAdd=function(){let n=tasks.length;ta();if(kNew.length&&tasks.length>n){tasks[tasks.length-1].labels=kNew.slice();put('athleteTasks',tasks)}kNew=[];E('tkLbls').innerHTML=chipsOf(kNew,'kNewTog');renderNotes()}}
 {const sp=showPage;showPage=function(id){sp(id);if(id==='notesPage')kAll()}}
 kRender();
+/* vue mois : noms des séances */
+(function(){
+const box=document.getElementById('monthViewContainer');if(!box)return;
+document.head.insertAdjacentHTML('beforeend','<style>.month-grid{gap:3px}.month-grid .month-day{aspect-ratio:auto;height:auto;min-height:78px;min-width:0;overflow:hidden;padding:4px 2px;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:2px}.month-grid{grid-template-columns:repeat(7,minmax(0,1fr))}.mev{display:block;background:#4f98d0;color:#fff;border-radius:4px;padding:1px 2px;font-size:9px;line-height:1.4;font-weight:600;white-space:nowrap;overflow:hidden;text-align:left}</style>');
+function labels(){box.querySelectorAll('.month-day').forEach(c=>{
+const m=(c.getAttribute('onclick')||'').match(/\d{4}-\d\d-\d\d/);if(!m)return;
+const l=sessions.filter(s=>s.date===m[0]).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+c.querySelectorAll('.dot,div,.mev').forEach(e=>e.remove());
+l.slice(0,3).forEach(s=>{const e=document.createElement('span');e.className='mev';e.style.fontSize='9px';e.textContent=s.name||s.sport;c.append(e)});
+if(l.length>3){const e=document.createElement('span');e.className='mev';e.textContent='+'+(l.length-3);c.append(e)}
+})}
+new MutationObserver(labels).observe(box,{childList:true});labels();
+})();
